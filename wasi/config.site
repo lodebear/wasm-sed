@@ -1,0 +1,16 @@
+# Answers for configure tests that have to run a program, which a cross build
+# cannot do. Without an answer gnulib assumes that the libc function is broken
+# and replaces it. Each value is the result of the same test, run with the
+# shared sysroot under wasmtime.
+
+# sed reads each line with getdelim(): use the libc version, which searches the
+# whole stream buffer with memchr() instead of one byte at a time.
+gl_cv_func_working_getdelim=yes
+gl_cv_func_memchr_works=yes
+
+# An in-place edit ends with rename(): use the plain libc call. The replacement
+# examines both files first to work around other systems.
+gl_cv_func_rename_dest_works=yes
+gl_cv_func_rename_link_works=yes
+gl_cv_func_rename_slash_dst_works=yes
+gl_cv_func_rename_slash_src_works=yes
