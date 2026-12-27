@@ -65,3 +65,7 @@ Makefile
 Makefile.in
 gt-bug*
 test-suite.log
+
+# WASI build (build-sed-wasi.sh)
+/.tarball-version
+/build-wasip2/
